@@ -1,0 +1,25 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Update Custom Object Form
+        p
+            a(href="/") Return to the homepage
+        form(action="/update-cobj" method="POST")
+            label(for="name") Name
+            input#name(type="text" name="name" placeholder="Trail name" required)
+
+            label(for="distance") Distance (miles)
+            input#distance(type="number" step="0.1" name="distance" placeholder="e.g. 7.4" required)
+
+            label(for="difficulty") Difficulty
+            select#difficulty(name="difficulty" required)
+                option(value="") Select difficulty
+                option(value="easy") Easy
+                option(value="medium") Medium
+                option(value="hard") Hard
+
+            input(type="submit" value="Create trail")
